@@ -11,27 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download assets
+      - name: Download and extract assets
         run: |
-          mkdir -p img pins pins3 recipes
-          curl -sSL -o recipes/borscht.html 'https://api.spru.io/files/Xlm-0BhztWmDZhPZ53zwRw/borscht.html'
-          curl -sSL -o recipes/zrazy.html 'https://api.spru.io/files/AJpEj_U4ZK39i6rOd0lMPQ/zrazy.html'
-          curl -sSL -o recipes/pirozhki.html 'https://api.spru.io/files/OhV32af3YPRgJDHr07Lc7Q/pirozhki.html'
-          curl -sSL -o recipes/kefir-buns.html 'https://api.spru.io/files/7bsedkziu6QPZtVOj30z1Q/kefir-buns.html'
-          curl -sSL -o recipes/medovik.html 'https://api.spru.io/files/n7j8-4edaqsqiw3MLvJXuA/medovik.html'
-          curl -sSL -o recipes/sirniki.html 'https://api.spru.io/files/sWx92mTy-afbTxuZAKjxhg/sirniki.html'
-          curl -sSL -o recipes/pelmeni.html 'https://api.spru.io/files/zJClXXsUz9Cmvyy4RvDaZA/pelmeni.html'
-          curl -sSL -o recipes/dranyiki.html 'https://api.spru.io/files/8wydxlSTxTu7_se9Lez9zQ/dranyiki.html'
-          curl -sSL -o recipes/okroshka.html 'https://api.spru.io/files/BeMxUYEQYisUDmnf9xjW-Q/okroshka.html'
-          curl -sSL -o recipes/golubtsy.html 'https://api.spru.io/files/jLqZ1J1DEfsPEhuI7S4-jg/golubtsy.html'
-          curl -sSL -o recipes/bliny.html 'https://api.spru.io/files/aJ1Rd7bbUIFbqzGv-4msUg/bliny.html'
-          curl -sSL -o recipes/olivier.html 'https://api.spru.io/files/m2LtIXKuD5usfpiN5Vzx3w/olivier.html'
-          curl -sSL -o index.html 'https://api.spru.io/files/wqIlhc0TDMzXfHotlbzr1w/index.html'
-          ls -la img pins3 recipes
+          mkdir -p img pins pins3 pins4 recipes
+          curl -sSL -o /tmp/assets.zip 'https://api.spru.io/files/DDtMcS-cHRrOpz39PMrT1g/homebaked-new.zip'
+          unzip -o -q /tmp/assets.zip -d .
+          ls -la img pins4 recipes | head -40
       - name: Commit and push
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --staged --quiet || git commit -m 'Fetch recipe assets: metric + imperial units, chef bot buttons'
+          git diff --staged --quiet || git commit -m 'Add six old-Russian recipes: kulbyaka, shchi, botvinya, kvass, pastila, pea fritters'
           git push
