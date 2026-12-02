@@ -14,7 +14,7 @@ jobs:
       - name: Download and extract assets
         run: |
           mkdir -p img pins pins3 pins4 recipes
-          curl -sSL -o /tmp/assets.zip 'https://api.spru.io/files/DDtMcS-cHRrOpz39PMrT1g/homebaked-new.zip'
+          curl -sSL -o /tmp/assets.zip 'https://api.spru.io/files/5D7b72X7PyFnvmuM_NhFJA/homebaked-new.zip'
           unzip -o -q /tmp/assets.zip -d .
           ls -la img pins4 recipes | head -40
       - name: Commit and push
@@ -22,5 +22,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git diff --staged --quiet || git commit -m 'Add six old-Russian recipes: kulbyaka, shchi, botvinya, kvass, pastila, pea fritters'
+          git diff --staged --quiet || git commit -m 'Add six Pokhlebkin recipes: solyanka, rassolnik, kundyumy, ukha, galushki, cherry vareniki'
           git push
