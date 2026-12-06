@@ -11,7 +11,7 @@ jobs:
       - name: Download and extract pages
         run: |
           mkdir -p recipes
-          curl -sSL -o /tmp/pages.zip 'https://api.spru.io/files/m5-QrR57r65EZvnCGL--KQ/homebaked-pages-2026-12-03.zip'
+          curl -sSL -o /tmp/pages.zip 'https://api.spru.io/files/5QrEdDyGj-GND7gKbxFFUA/homebaked-pages-2026-12-06.zip'
           unzip -o -q /tmp/pages.zip -d .
       - name: Commit and push
         run: |
